@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaRural — Eau Potable & Assainissement | Grand Nord Cameroun</title>
+  <meta name="description" content="AquaRural améliore durablement l'accès à l'eau potable et à l'assainissement pour 3 000 personnes dans 5 villages ruraux du Grand Nord du Cameroun." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:       #0D2B45;
+      --ocean:      #1A5276;
+      --blue:       #2980B9;
+      --sky:        #5DADE2;
+      --mist:       #D6EAF8;
+      --sand:       #F5EFE6;
+      --amber:      #E67E22;
+      --amber-light:#FAD7A0;
+      --white:      #FAFCFE;
+      --grey:       #6B7B8D;
+      --dark:       #0A1929;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+
+    body {
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--mist); }
+    ::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 3px; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      background: rgba(13,43,69,0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(93,173,226,0.2);
+      transition: padding 0.3s;
+    }
+    nav.scrolled { padding: 0.6rem 4rem; }
+    .nav-logo {
+      display: flex; align-items: center; gap: 0.7rem;
+      text-decoration: none;
+    }
+    .nav-logo-drop {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, var(--sky), var(--blue));
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-drop span {
+      transform: rotate(45deg);
+      font-size: 1.1rem;
+    }
+    .nav-logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+    .nav-logo-text em {
+      color: var(--sky);
+      font-style: normal;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: rgba(250,252,254,0.75);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+    .nav-cta {
+      background: var(--amber);
+      color: var(--white) !important;
+      padding: 0.55rem 1.4rem !important;
+      border-radius: 2px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #d35400 !important; color: var(--white) !important; }
+
+    /* hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--navy); padding: 2rem;
+      flex-direction: column; gap: 1.5rem; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(250,252,254,0.8); text-decoration: none;
+      font-size: 1.1rem; font-weight: 500;
+      border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1rem;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(13,43,69,0.88) 0%, rgba(26,82,118,0.75) 60%, rgba(13,43,69,0.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='900'%3E%3Cdefs%3E%3CradialGradient id='a' cx='30%25' cy='40%25' r='60%25'%3E%3Cstop offset='0%25' stop-color='%232980B9' stop-opacity='.4'/%3E%3Cstop offset='100%25' stop-color='%230D2B45' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='b' cx='80%25' cy='70%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%235DADE2' stop-opacity='.25'/%3E%3Cstop offset='100%25' stop-color='%230D2B45' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='1440' height='900' fill='%230D2B45'/%3E%3Crect width='1440' height='900' fill='url(%23a)'/%3E%3Crect width='1440' height='900' fill='url(%23b)'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+
+    /* animated water lines */
+    .hero::before {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 120'%3E%3Cpath d='M0,60 C240,100 480,20 720,60 C960,100 1200,20 1440,60 L1440,120 L0,120 Z' fill='%23FAFCFE'/%3E%3C/svg%3E") no-repeat bottom;
+      background-size: cover;
+      z-index: 2;
+    }
+
+    .hero-content {
+      text-align: center; max-width: 860px;
+      position: relative; z-index: 1;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(93,173,226,0.15);
+      border: 1px solid rgba(93,173,226,0.35);
+      padding: 0.4rem 1rem; border-radius: 100px;
+      color: var(--sky);
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; margin-bottom: 1.8rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+    h1 .accent { color: var(--sky); }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: rgba(250,252,254,0.75);
+      line-height: 1.7;
+      max-width: 600px; margin: 0 auto 2.5rem;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .btn-primary {
+      background: var(--amber); color: var(--white);
+      padding: 0.9rem 2.2rem; border-radius: 3px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.03em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(230,126,34,0.4);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 28px rgba(230,126,34,0.5); }
+    .btn-secondary {
+      border: 1.5px solid rgba(93,173,226,0.5);
+      color: var(--sky);
+      padding: 0.9rem 2.2rem; border-radius: 3px;
+      font-weight: 500; font-size: 0.95rem;
+      text-decoration: none; letter-spacing: 0.03em;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .btn-secondary:hover { background: rgba(93,173,226,0.1); border-color: var(--sky); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem; font-weight: 700; color: var(--white);
+      line-height: 1;
+    }
+    .hero-stat-num span { color: var(--sky); }
+    .hero-stat-label { font-size: 0.78rem; color: rgba(250,252,254,0.55); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 0.3rem; }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 6rem 2rem; }
+
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 0.8rem;
+    }
+
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700; color: var(--navy);
+      line-height: 1.2; margin-bottom: 1.2rem;
+    }
+
+    .lead {
+      font-size: 1.05rem; color: var(--grey);
+      line-height: 1.75; max-width: 680px;
+    }
+
+    /* ─── CONTEXTE ─── */
+    #contexte { background: var(--sand); }
+
+    .context-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: start; margin-top: 3.5rem;
+    }
+
+    .context-map {
+      position: relative;
+      background: var(--navy);
+      border-radius: 4px;
+      overflow: hidden;
+      min-height: 380px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* SVG Cameroun stylisé */
+    .context-map svg { width: 100%; max-width: 340px; }
+
+    .context-facts { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .fact-card {
+      display: flex; gap: 1.2rem; align-items: flex-start;
+      background: var(--white); border-radius: 4px;
+      padding: 1.4rem; border-left: 3px solid var(--blue);
+      box-shadow: 0 2px 12px rgba(13,43,69,0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .fact-card:hover { transform: translateX(4px); box-shadow: 0 4px 20px rgba(13,43,69,0.1); }
+    .fact-icon { font-size: 1.6rem; flex-shrink: 0; }
+    .fact-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--ocean); margin-bottom: 0.3rem; }
+    .fact-card p { font-size: 0.875rem; color: var(--grey); line-height: 1.6; }
+
+    /* ─── OBJECTIFS ─── */
+    #objectifs { background: var(--white); }
+
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .obj-card {
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: 4px;
+      padding: 2rem 1.8rem;
+      position: relative; overflow: hidden;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .obj-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+    }
+    .obj-card:hover { transform: translateY(-5px); box-shadow: 0 12px 40px rgba(26,82,118,0.12); }
+
+    .obj-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 700;
+      color: var(--mist); line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .obj-card h3 { font-size: 1rem; font-weight: 600; color: var(--ocean); margin-bottom: 0.6rem; }
+    .obj-card p { font-size: 0.875rem; color: var(--grey); line-height: 1.65; }
+
+    /* ─── COMPOSANTES ─── */
+    #composantes {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--ocean) 100%);
+      position: relative; overflow: hidden;
+    }
+    #composantes::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(93,173,226,0.12) 0%, transparent 70%);
+    }
+
+    #composantes h2, #composantes .section-label { color: var(--white); }
+    #composantes .lead { color: rgba(250,252,254,0.65); }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .comp-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(93,173,226,0.2);
+      border-radius: 4px; padding: 2rem;
+      transition: background 0.25s, border-color 0.25s;
+      position: relative; z-index: 1;
+    }
+    .comp-card:hover { background: rgba(255,255,255,0.08); border-color: rgba(93,173,226,0.45); }
+
+    .comp-emoji { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
+    .comp-card h3 { font-size: 1rem; font-weight: 600; color: var(--sky); margin-bottom: 0.7rem; }
+    .comp-card p { font-size: 0.875rem; color: rgba(250,252,254,0.65); line-height: 1.65; }
+    .comp-amount {
+      display: inline-block; margin-top: 1rem;
+      background: rgba(230,126,34,0.15); border: 1px solid rgba(230,126,34,0.3);
+      color: var(--amber-light); padding: 0.25rem 0.7rem;
+      border-radius: 2px; font-size: 0.8rem; font-weight: 600;
+    }
+
+    /* ─── BÉNÉFICIAIRES ─── */
+    #beneficiaires { background: var(--sand); }
+
+    .ben-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 4rem; align-items: center; margin-top: 3rem;
+    }
+
+    .ben-numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+
+    .ben-card {
+      background: var(--white); border-radius: 4px;
+      padding: 1.6rem; text-align: center;
+      box-shadow: 0 2px 16px rgba(13,43,69,0.07);
+      border-top: 2px solid var(--sky);
+    }
+    .ben-card:first-child { border-top-color: var(--amber); }
+    .ben-card:nth-child(2) { border-top-color: var(--ocean); }
+    .ben-card:nth-child(3) { border-top-color: var(--sky); }
+    .ben-card:nth-child(4) { border-top-color: var(--blue); }
+
+    .ben-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700;
+      color: var(--navy); line-height: 1;
+    }
+    .ben-label { font-size: 0.8rem; color: var(--grey); margin-top: 0.4rem; line-height: 1.4; }
+
+    .ben-chart { }
+    .ben-chart h3 { font-size: 1rem; font-weight: 600; color: var(--ocean); margin-bottom: 1.5rem; }
+    .progress-item { margin-bottom: 1.2rem; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.85rem; color: var(--navy); margin-bottom: 0.4rem;
+    }
+    .progress-bar {
+      height: 8px; background: var(--mist); border-radius: 4px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; border-radius: 4px;
+      background: linear-gradient(90deg, var(--blue), var(--sky));
+      animation: grow 1.5s ease both;
+      animation-play-state: paused;
+    }
+    .progress-fill.amber { background: linear-gradient(90deg, var(--amber), #f0a500); }
+    .progress-fill.animated { animation-play-state: running; }
+
+    @keyframes grow { from { width: 0 !important; } }
+
+    /* ─── BUDGET ─── */
+    #budget { background: var(--white); }
+
+    .budget-layout {
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 4rem; align-items: start; margin-top: 3rem;
+    }
+
+    .budget-donut {
+      position: relative;
+      width: 260px; height: 260px; margin: 0 auto;
+    }
+    .budget-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .donut-center {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      text-align: center;
+    }
+    .donut-total {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem; font-weight: 700; color: var(--navy);
+    }
+    .donut-label { font-size: 0.75rem; color: var(--grey); }
+
+    .budget-legend { display: flex; flex-direction: column; gap: 1rem; }
+    .legend-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--mist);
+      border-radius: 3px;
+      transition: background 0.2s;
+    }
+    .legend-item:hover { background: var(--mist); }
+    .legend-dot { width: 12px; height: 12px; border-radius: 2px; flex-shrink: 0; }
+    .legend-name { font-size: 0.875rem; color: var(--navy); flex: 1; }
+    .legend-amount { font-size: 0.875rem; font-weight: 600; color: var(--ocean); }
+    .legend-pct { font-size: 0.8rem; color: var(--grey); min-width: 36px; text-align: right; }
+
+    /* ─── DURABILITE ─── */
+    #durabilite { background: var(--mist); }
+    .piliers { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .pilier {
+      background: var(--white); border-radius: 4px; padding: 2rem;
+      box-shadow: 0 2px 16px rgba(13,43,69,0.06);
+      text-align: center;
+    }
+    .pilier-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+    .pilier h3 { font-size: 0.95rem; font-weight: 600; color: var(--ocean); margin-bottom: 0.6rem; }
+    .pilier p { font-size: 0.85rem; color: var(--grey); line-height: 1.6; }
+
+    /* ─── TIMELINE ─── */
+    #calendrier { background: var(--white); }
+    .timeline { position: relative; max-width: 700px; margin: 3rem auto 0; }
+    .timeline::before {
+      content: ''; position: absolute; left: 24px; top: 0; bottom: 0; width: 2px;
+      background: linear-gradient(180deg, var(--blue), var(--sky), var(--amber));
+    }
+    .tl-item { display: flex; gap: 2rem; margin-bottom: 2.5rem; align-items: flex-start; }
+    .tl-dot {
+      width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+      background: var(--ocean); border: 3px solid var(--sky);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 700; color: var(--white);
+      position: relative; z-index: 1;
+    }
+    .tl-content { padding-top: 0.6rem; }
+    .tl-phase { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--amber); margin-bottom: 0.3rem; }
+    .tl-content h3 { font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; }
+    .tl-content p { font-size: 0.875rem; color: var(--grey); line-height: 1.65; }
+
+    /* ─── CONTACT ─── */
+    #contact { background: linear-gradient(135deg, var(--navy), var(--ocean)); }
+    #contact .section-label { color: var(--sky); }
+    #contact h2 { color: var(--white); }
+    #contact .lead { color: rgba(250,252,254,0.65); }
+
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-top: 3rem; }
+
+    .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+    .contact-item {
+      display: flex; gap: 1rem; align-items: flex-start;
+      color: rgba(250,252,254,0.8);
+    }
+    .contact-item-icon {
+      width: 42px; height: 42px; border-radius: 3px;
+      background: rgba(93,173,226,0.12); border: 1px solid rgba(93,173,226,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .contact-item-text strong { display: block; font-size: 0.8rem; color: var(--sky); margin-bottom: 0.2rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .contact-item-text span { font-size: 0.9rem; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(93,173,226,0.2);
+      border-radius: 3px;
+      padding: 0.85rem 1rem;
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder { color: rgba(250,252,254,0.35); }
+    .contact-form input:focus,
+    .contact-form textarea:focus { border-color: var(--sky); background: rgba(255,255,255,0.1); }
+    .contact-form textarea { min-height: 120px; resize: vertical; }
+    .contact-form button {
+      background: var(--amber); color: var(--white);
+      border: none; padding: 1rem; border-radius: 3px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .contact-form button:hover { background: #d35400; transform: translateY(-1px); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; font-weight: 700; color: var(--white); margin-bottom: 0.8rem;
+    }
+    .footer-logo em { color: var(--sky); font-style: normal; }
+    footer p { color: rgba(250,252,254,0.4); font-size: 0.85rem; line-height: 1.7; }
+    .footer-links { display: flex; gap: 2rem; justify-content: center; margin: 1.2rem 0; flex-wrap: wrap; }
+    .footer-links a { color: rgba(250,252,254,0.45); text-decoration: none; font-size: 0.82rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--sky); }
+    .footer-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(93,173,226,0.08); border: 1px solid rgba(93,173,226,0.2);
+      padding: 0.4rem 1rem; border-radius: 100px;
+      color: rgba(250,252,254,0.45); font-size: 0.78rem; margin-top: 1rem;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.6rem 1.5rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .context-grid, .ben-grid, .budget-layout, .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      section { padding: 4rem 1.2rem; }
+      .obj-grid, .comp-grid, .piliers { grid-template-columns: 1fr; }
+      .ben-numbers { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-drop"><span>💧</span></div>
+    <span class="nav-logo-text">Aqua<em>Rural</em></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#contexte">Contexte</a></li>
+    <li><a href="#objectifs">Objectifs</a></li>
+    <li><a href="#composantes">Composantes</a></li>
+    <li><a href="#beneficiaires">Bénéficiaires</a></li>
+    <li><a href="#budget">Budget</a></li>
+    <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#contexte" onclick="closeMenu()">Contexte</a>
+  <a href="#objectifs" onclick="closeMenu()">Objectifs</a>
+  <a href="#composantes" onclick="closeMenu()">Composantes</a>
+  <a href="#beneficiaires" onclick="closeMenu()">Bénéficiaires</a>
+  <a href="#budget" onclick="closeMenu()">Budget</a>
+  <a href="#contact" onclick="closeMenu()">Nous contacter</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="hero-badge">🌍 Grand Nord Cameroun · Projet WASH 2026</div>
+    <h1>L'eau potable,<br /><span class="accent">un droit pour tous</span></h1>
+    <p class="hero-sub">AquaRural améliore durablement l'accès à l'eau potable et à l'assainissement pour les populations rurales du Grand Nord Cameroun, en partenariat avec la Fondation Internationale Roncalli.</p>
+    <div class="hero-btns">
+      <a href="#objectifs" class="btn-primary">Découvrir le projet</a>
+      <a href="#contact" class="btn-secondary">Soutenir AquaRural</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-num">3<span>K</span></div>
+        <div class="hero-stat-label">Bénéficiaires directs</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">5</div>
+        <div class="hero-stat-label">Villages ruraux</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">10</div>
+        <div class="hero-stat-label">Forages construits</div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-num">12</div>
+        <div class="hero-stat-label">Mois de projet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTEXTE ─── -->
+<section id="contexte">
+  <div class="container">
+    <span class="section-label reveal">Pourquoi ce projet</span>
+    <h2 class="reveal">Une urgence humanitaire<br />au Grand Nord Cameroun</h2>
+    <p class="lead reveal">Les régions du Nord, Extrême-Nord et Adamaoua concentrent les déficits les plus sévères en matière d'eau potable et d'assainissement du pays, aggravés par les conditions climatiques sahéliennes.</p>
+
+    <div class="context-grid">
+      <div class="context-map reveal">
+        <!-- Stylized Cameroon SVG map -->
+        <svg viewBox="0 0 300 380" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="mapGlow" cx="50%" cy="30%" r="60%">
+              <stop offset="0%" stop-color="#2980B9" stop-opacity="0.3"/>
+              <stop offset="100%" stop-color="#0D2B45" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="300" height="380" fill="#0D2B45"/>
+          <rect width="300" height="380" fill="url(#mapGlow)"/>
+          <!-- Cameroon silhouette (simplified) -->
+          <path d="M120,30 L160,25 L190,40 L210,65 L220,100 L215,130 L230,155 L235,185 L225,210 L215,235 L200,255 L185,270 L170,280 L160,300 L150,320 L140,340 L130,355 L120,350 L110,335 L105,315 L100,295 L90,275 L80,255 L75,230 L70,200 L75,175 L80,150 L85,125 L80,100 L85,75 L95,50 Z"
+                fill="#1A5276" stroke="#2980B9" stroke-width="1.5" opacity="0.8"/>
+          <!-- Grand Nord highlight -->
+          <path d="M120,30 L160,25 L190,40 L210,65 L220,100 L215,130 L200,140 L180,145 L160,150 L140,148 L120,145 L105,135 L90,120 L80,100 L85,75 L95,50 Z"
+                fill="#2980B9" opacity="0.7"/>
+          <!-- Location dots -->
+          <circle cx="155" cy="85" r="6" fill="#E67E22" opacity="0.9">
+            <animate attributeName="r" values="6;9;6" dur="2s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="135" cy="110" r="5" fill="#E67E22" opacity="0.8">
+            <animate attributeName="r" values="5;8;5" dur="2.3s" repeatCount="indefinite"/>
+          </circle>
+          <circle cx="170" cy="120" r="5" fill="#E67E22" opacity="0.8">
+            <animate attributeName="r" values="5;8;5" dur="1.8s" repeatCount="indefinite"/>
+          </circle>
+          <!-- Labels -->
+          <text x="150" y="72" fill="#5DADE2" font-size="9" text-anchor="middle" font-family="DM Sans">Extrême-Nord</text>
+          <text x="132" y="125" fill="#FAD7A0" font-size="8" text-anchor="middle" font-family="DM Sans">Nord</text>
+          <text x="175" y="135" fill="#FAD7A0" font-size="8" text-anchor="middle" font-family="DM Sans">Adamaoua</text>
+          <text x="150" y="58" fill="rgba(250,252,254,0.5)" font-size="7" text-anchor="middle" font-family="DM Sans">● Villages cibles</text>
+          <!-- Legend -->
+          <rect x="15" y="330" width="12" height="12" fill="#2980B9" rx="2"/>
+          <text x="32" y="341" fill="rgba(250,252,254,0.6)" font-size="9" font-family="DM Sans">Zone Grand Nord</text>
+          <circle cx="21" cy="355" r="5" fill="#E67E22"/>
+          <text x="32" y="359" fill="rgba(250,252,254,0.6)" font-size="9" font-family="DM Sans">Sites d'intervention</text>
+        </svg>
+      </div>
+
+      <div class="context-facts">
+        <div class="fact-card reveal">
+          <span class="fact-icon">💧</span>
+          <div>
+            <h4>Accès à l'eau potable limité</h4>
+            <p>Moins de 35% des populations rurales du Grand Nord ont accès à une source d'eau potable sécurisée, bien en deçà de la moyenne nationale.</p>
+          </div>
+        </div>
+        <div class="fact-card reveal">
+          <span class="fact-icon">🚿</span>
+          <div>
+            <h4>Défécation à l'air libre</h4>
+            <p>Plus de 60% des ménages des villages ciblés pratiquent encore la défécation à l'air libre, principale source de contamination de l'eau.</p>
+          </div>
+        </div>
+        <div class="fact-card reveal">
+          <span class="fact-icon">👩</span>
+          <div>
+            <h4>Fardeau porté par les femmes</h4>
+            <p>Les femmes et filles marchent en moyenne 4 à 8 km par jour pour collecter de l'eau, au détriment de leur scolarisation et activités économiques.</p>
+          </div>
+        </div>
+        <div class="fact-card reveal">
+          <span class="fact-icon">🏥</span>
+          <div>
+            <h4>Maladies hydriques endémiques</h4>
+            <p>Choléra, typhoïde et diarrhées sont les premières causes de mortalité infantile dans la zone — directement liées à l'insalubrité de l'eau.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── OBJECTIFS ─── -->
+<section id="objectifs">
+  <div class="container">
+    <span class="section-label reveal">Ce que nous faisons</span>
+    <h2 class="reveal">Quatre objectifs,<br />un impact durable</h2>
+    <p class="lead reveal">Le projet AquaRural s'articule autour de quatre objectifs spécifiques complémentaires, couvrant l'infrastructure, l'hygiène, les capacités locales et le suivi.</p>
+
+    <div class="obj-grid">
+      <div class="obj-card reveal">
+        <div class="obj-num">01</div>
+        <h3>Infrastructures hydrauliques</h3>
+        <p>Construire et réhabiliter 10 forages équipés de pompes à motricité humaine et 5 bornes-fontaines communautaires dans les 5 villages cibles.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">02</div>
+        <h3>Assainissement & Hygiène</h3>
+        <p>Améliorer les pratiques d'assainissement : construction de 300 latrines familiales améliorées (LAV) et 50 stations de lavage des mains.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">03</div>
+        <h3>Capacités locales</h3>
+        <p>Former 5 comités villageois de gestion de l'eau (CVGEA) et renforcer 40 techniciens locaux pour assurer la maintenance autonome des ouvrages.</p>
+      </div>
+      <div class="obj-card reveal">
+        <div class="obj-num">04</div>
+        <h3>Suivi-évaluation participatif</h3>
+        <p>Mettre en place un système de monitoring communautaire et transmettre des rapports narratifs et financiers trimestriels à la Fondation Roncalli.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── COMPOSANTES ─── -->
+<section id="composantes">
+  <div class="container">
+    <span class="section-label reveal">Plan d'action</span>
+    <h2 class="reveal">4 composantes<br />intégrées</h2>
+    <p class="lead reveal">Chaque composante est conçue pour renforcer les autres, garantissant la cohérence et la pérennité de l'intervention.</p>
+
+    <div class="comp-grid">
+      <div class="comp-card reveal">
+        <span class="comp-emoji">🏗️</span>
+        <h3>Composante 1 — WASH</h3>
+        <p>Construction de 10 forages avec PMH, 5 bornes-fontaines collectives. Études hydrogéologiques préalables pour garantir la viabilité long terme.</p>
+        <span class="comp-amount">13 000 CAD · 43%</span>
+      </div>
+      <div class="comp-card reveal">
+        <span class="comp-emoji">🚽</span>
+        <h3>Composante 2 — Assainissement</h3>
+        <p>300 latrines familiales améliorées ventilées (LAV), 50 stations de lavage des mains. Approche ATPC (Assainissement Total Piloté par la Communauté).</p>
+        <span class="comp-amount">5 500 CAD · 18%</span>
+      </div>
+      <div class="comp-card reveal">
+        <span class="comp-emoji">🎓</span>
+        <h3>Composante 3 — Renforcement</h3>
+        <p>Formation de 5 CVGEA avec parité femmes ≥ 40%, 40 techniciens locaux, système de cotisations communautaires pour la pérennité des ouvrages.</p>
+        <span class="comp-amount">3 500 CAD · 12%</span>
+      </div>
+      <div class="comp-card reveal">
+        <span class="comp-emoji">📢</span>
+        <h3>Composante 4 — Sensibilisation</h3>
+        <p>150 relais communautaires formés en hygiène-assainissement, campagnes ATPC/CLTS, journées mondiales de l'eau célébrées dans chaque village.</p>
+        <span class="comp-amount">3 000 CAD · 10%</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BÉNÉFICIAIRES ─── -->
+<section id="beneficiaires">
+  <div class="container">
+    <span class="section-label reveal">Impact humain</span>
+    <h2 class="reveal">Des chiffres qui<br />représentent des vies</h2>
+    <p class="lead reveal">Le projet place l'égalité de genre au cœur de son approche : 60% des bénéficiaires directs sont des femmes et des filles.</p>
+
+    <div class="ben-grid">
+      <div class="ben-numbers reveal">
+        <div class="ben-card">
+          <div class="ben-num">3 000</div>
+          <div class="ben-label">Bénéficiaires directs dans 5 villages</div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-num">1 800</div>
+          <div class="ben-label">Femmes et filles (60% des bénéficiaires)</div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-num">900</div>
+          <div class="ben-label">Enfants de moins de 15 ans</div>
+        </div>
+        <div class="ben-card">
+          <div class="ben-num">~8 000</div>
+          <div class="ben-label">Bénéficiaires indirects via effet de diffusion</div>
+        </div>
+      </div>
+
+      <div class="ben-chart reveal">
+        <h3>Indicateurs cibles</h3>
+        <div class="progress-item">
+          <div class="progress-label"><span>Accès eau potable (ménages)</span><span>80%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:80%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Ménages avec latrines (ATPC)</span><span>60%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:60%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Réduction maladies hydriques</span><span>−30%</span></div>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:70%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Femmes dans les CVGEA</span><span>≥ 40%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:40%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Techniciens locaux formés</span><span>40</span></div>
+          <div class="progress-bar"><div class="progress-fill amber" style="width:85%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── BUDGET ─── -->
+<section id="budget">
+  <div class="container">
+    <span class="section-label reveal">Transparence financière</span>
+    <h2 class="reveal">Budget 30 000 CAD<br />sur 12 mois</h2>
+    <p class="lead reveal">Les frais administratifs sont maintenus à 10% maximum, conformément aux critères d'admissibilité de la Fondation Internationale Roncalli.</p>
+
+    <div class="budget-layout">
+      <div class="reveal" style="display:flex; flex-direction:column; align-items:center; gap:1.5rem;">
+        <div class="budget-donut">
+          <svg viewBox="0 0 200 200">
+            <!-- Donut segments (circumference ≈ 502 for r=80) -->
+            <!-- Infrastructure 43% = 216 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#2980B9" stroke-width="28"
+              stroke-dasharray="216 286" stroke-dashoffset="0"/>
+            <!-- Assainissement 18% = 90 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#5DADE2" stroke-width="28"
+              stroke-dasharray="90 412" stroke-dashoffset="-216"/>
+            <!-- Renforcement 12% = 60 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#1A5276" stroke-width="28"
+              stroke-dasharray="60 442" stroke-dashoffset="-306"/>
+            <!-- Sensibilisation 10% = 50 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#E67E22" stroke-width="28"
+              stroke-dasharray="50 452" stroke-dashoffset="-366"/>
+            <!-- Suivi 5% = 25 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#FAD7A0" stroke-width="28"
+              stroke-dasharray="25 477" stroke-dashoffset="-416"/>
+            <!-- Admin+imprévus 12% = 62 -->
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#D6EAF8" stroke-width="28"
+              stroke-dasharray="61 441" stroke-dashoffset="-441"/>
+          </svg>
+          <div class="donut-center">
+            <div class="donut-total">30 000</div>
+            <div class="donut-label">CAD total</div>
+          </div>
+        </div>
+
+        <!-- Financement sources -->
+        <div style="background:var(--mist); border-radius:4px; padding:1.2rem 1.5rem; width:100%; max-width:280px;">
+          <p style="font-size:0.75rem; font-weight:600; color:var(--ocean); letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.8rem;">Sources de financement</p>
+          <div style="display:flex;flex-direction:column;gap:0.5rem">
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--navy);">
+              <span>🍁 Fondation Roncalli</span><strong>30 000 CAD</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--grey);">
+              <span>🏛️ Communes (en nature)</span><strong>—</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:var(--grey);">
+              <span>👥 Communautés (travail)</span><strong>—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-legend reveal">
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#2980B9"></div>
+          <span class="legend-name">Infrastructures WASH (forages, bornes-fontaines)</span>
+          <span class="legend-amount">13 000</span>
+          <span class="legend-pct">43%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#5DADE2"></div>
+          <span class="legend-name">Assainissement (latrines, lavage des mains)</span>
+          <span class="legend-amount">5 500</span>
+          <span class="legend-pct">18%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#1A5276"></div>
+          <span class="legend-name">Renforcement capacités (CVGEA, techniciens)</span>
+          <span class="legend-amount">3 500</span>
+          <span class="legend-pct">12%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#E67E22"></div>
+          <span class="legend-name">Sensibilisation & approche ATPC/CLTS</span>
+          <span class="legend-amount">3 000</span>
+          <span class="legend-pct">10%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#FAD7A0"></div>
+          <span class="legend-name">Suivi-évaluation & rapports</span>
+          <span class="legend-amount">1 500</span>
+          <span class="legend-pct">5%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-dot" style="background:#aac4dd"></div>
+          <span class="legend-name">Coordination & Admin (≤10%) + Imprévus</span>
+          <span class="legend-amount">3 500</span>
+          <span class="legend-pct">12%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DURABILITÉ ─── -->
+<section id="durabilite">
+  <div class="container">
+    <span class="section-label reveal">Après le projet</span>
+    <h2 class="reveal">4 piliers de pérennité</h2>
+    <p class="lead reveal">La durabilité n'est pas une option : chaque composante est conçue pour que les communautés prennent le relais de façon autonome dès la fin du projet.</p>
+    <div class="piliers">
+      <div class="pilier reveal">
+        <span class="pilier-icon">🤝</span>
+        <h3>Appropriation communautaire</h3>
+        <p>Chaque infrastructure est confiée à un CVGEA légitimé par la communauté, avec parité de genre garantie.</p>
+      </div>
+      <div class="pilier reveal">
+        <span class="pilier-icon">💰</span>
+        <h3>Autonomie financière</h3>
+        <p>Système de cotisations communautaires (tarif solidaire) pour couvrir la maintenance sans dépendance extérieure.</p>
+      </div>
+      <div class="pilier reveal">
+        <span class="pilier-icon">🏛️</span>
+        <h3>Intégration institutionnelle</h3>
+        <p>Alignement avec le Plan National d'Accès à l'Eau (PNAE) et les plans communaux de développement du Cameroun.</p>
+      </div>
+      <div class="pilier reveal">
+        <span class="pilier-icon">🔧</span>
+        <h3>Transfert de compétences</h3>
+        <p>40 techniciens locaux formés capables d'assurer la maintenance des forages et des installations sanitaires.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CALENDRIER ─── -->
+<section id="calendrier">
+  <div class="container">
+    <span class="section-label reveal">Chronologie</span>
+    <h2 class="reveal" style="text-align:center;">Plan de mise en œuvre<br />sur 12 mois</h2>
+    <div class="timeline">
+      <div class="tl-item reveal">
+        <div class="tl-dot">1</div>
+        <div class="tl-content">
+          <div class="tl-phase">Mois 1–2 · Phase Préparatoire</div>
+          <h3>Diagnostic & Mobilisation</h3>
+          <p>Diagnostic participatif, études hydrogéologiques, cartographie des 5 villages, constitution et légitimation des CVGEA, validation communautaire du plan d'action.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">2</div>
+        <div class="tl-content">
+          <div class="tl-phase">Mois 3–10 · Phase Opérationnelle</div>
+          <h3>Construction & Formation</h3>
+          <p>Construction des 10 forages et 300 latrines, installation des stations de lavage des mains, formation des CVGEA et des techniciens locaux, lancement des campagnes ATPC dans tous les villages.</p>
+        </div>
+      </div>
+      <div class="tl-item reveal">
+        <div class="tl-dot">3</div>
+        <div class="tl-content">
+          <div class="tl-phase">Mois 11–12 · Phase de Clôture</div>
+          <h3>Consolidation & Transfert</h3>
+          <p>Consolidation des acquis, transfert de responsabilités aux communautés, évaluation finale, rapport narratif et financier complet transmis à la Fondation Roncalli.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="container">
+    <span class="section-label reveal">Nous rejoindre</span>
+    <h2 class="reveal">Ensemble pour<br />l'eau au Grand Nord</h2>
+    <p class="lead reveal">Pour toute information sur le projet, un partenariat ou un soutien, contactez l'équipe AquaRural. Réponse garantie sous 48h.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="contact-item">
+          <div class="contact-item-icon">📍</div>
+          <div class="contact-item-text">
+            <strong>Zone d'intervention</strong>
+            <span>Grand Nord Cameroun — Extrême-Nord, Nord, Adamaoua</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🏢</div>
+          <div class="contact-item-text">
+            <strong>Organisation porteuse</strong>
+            <span>[Nom de l'ONG locale — à compléter]</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📧</div>
+          <div class="contact-item-text">
+            <strong>Email</strong>
+            <span>contact@aquarural-grandnord.org</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">📞</div>
+          <div class="contact-item-text">
+            <strong>Téléphone</strong>
+            <span>+237 6XX XX XX XX</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">🍁</div>
+          <div class="contact-item-text">
+            <strong>Bailleur principal</strong>
+            <span>Fondation Internationale Roncalli — Montréal, Canada</span>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form reveal" onsubmit="handleSubmit(event)">
+        <div class="form-row">
+          <input type="text" placeholder="Prénom et Nom" required />
+          <input type="email" placeholder="Adresse email" required />
+        </div>
+        <input type="text" placeholder="Organisation / Institution" />
+        <select style="color:rgba(250,252,254,0.5)">
+          <option value="" disabled selected>Objet de votre message</option>
+          <option>Demande d'information sur le projet</option>
+          <option>Partenariat technique</option>
+          <option>Soutien financier</option>
+          <option>Collaboration institutionnelle</option>
+          <option>Autre</option>
+        </select>
+        <textarea placeholder="Votre message…" required></textarea>
+        <button type="submit">✉️ &nbsp;Envoyer le message</button>
+        <p id="form-success" style="display:none; color:#5DADE2; font-size:0.875rem; text-align:center; margin-top:0.5rem;">✅ Message envoyé ! Nous vous répondrons dans les 48h.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-logo">Aqua<em>Rural</em></div>
+  <div class="footer-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#contexte">Contexte</a>
+    <a href="#objectifs">Objectifs</a>
+    <a href="#budget">Budget</a>
+    <a href="#contact">Contact</a>
+    <a href="https://roncalli.ca" target="_blank">Fondation Roncalli</a>
+  </div>
+  <p>Projet WASH — Eau Potable & Assainissement · Grand Nord Cameroun · Mars 2026</p>
+  <p style="margin-top:0.4rem;">Financé par la Fondation Internationale Roncalli · Budget 30 000 CAD · 12 mois</p>
+  <div class="footer-badge">🌊 ODD 6 — Accès universel à l'eau potable et à l'assainissement</div>
+</footer>
+
+<script>
+  // Nav scroll effect
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Intersection Observer for reveal + progress bars
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // Animate progress bars inside this element
+        entry.target.querySelectorAll('.progress-fill').forEach(bar => {
+          bar.classList.add('animated');
+        });
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Contact form
+  function handleSubmit(e) {
+    e.preventDefault();
+    document.getElementById('form-success').style.display = 'block';
+    e.target.reset();
+    setTimeout(() => {
+      document.getElementById('form-success').style.display = 'none';
+    }, 5000);
+  }
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
